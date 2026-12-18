@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\contactMe;
@@ -153,7 +154,7 @@ class Manage
                     ['#form_caption', '#msg_success', '#msg_error'],
                     'xhtml'
                 ) .
-                My::jsLoad('contactme.js');
+                    My::jsLoad('contactme.js');
             }
         }
 
@@ -187,7 +188,11 @@ class Manage
             $msg_error = __('<p style="color:red"><strong>An error occured:</strong> %s</p>');
         }
 
-        App::backend()->page()->openModule(My::name(), $head);
+        App::backend()->page()->openModule(
+            My::name(),
+            $head .
+                App::backend()->page()->jsConfirmClose('contactme')
+        );
 
         echo App::backend()->page()->breadcrumb(
             [
@@ -316,13 +321,13 @@ class Manage
                 (new Para())->items([
                     (new Submit(['frmsubmit']))
                         ->value(__('Save')),
-                    ... My::hiddenFields(),
+                    ...My::hiddenFields(),
                 ]),
                 (new Para())->class('info')->items([
                     (new Text(null, sprintf(__('Don\'t forget to add a <a href="%s">“Contact Me” widget</a> linking to your contact page.'), App::backend()->url()->get('admin.plugin.widgets')))),
                 ]),
             ])
-        ->render();
+            ->render();
 
         App::backend()->page()->closeModule();
     }
