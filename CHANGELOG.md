@@ -1,5 +1,9 @@
 # Changelog
 
+## 10.1 — 2026-12-18
+
+- Add dirty form monitoring (backend)
+
 ## 10.0.1 — 2026-11-15
 
 - Fix checking of contactme frontend variable, fix #14
